@@ -23,7 +23,7 @@ use presage_store_sqlite::SqliteStore;
 use sha2::Digest;
 use tokio::sync::oneshot;
 use tokio_stream::{Stream, StreamExt};
-use tracing::{error, warn};
+use tracing::error;
 use uuid::Uuid;
 
 use crate::data::{Channel, ChannelId, GroupData, Message};
@@ -483,11 +483,6 @@ impl SignalManager for PresageManager {
             |received| match received {
                 Received::Content(content) => Some(content),
                 Received::QueueEmpty => None,
-                Received::Contacts => {
-                    // TODO: <https://github.com/boxdot/gurk-rs/issues/349>
-                    warn!("Received contacts, but not implemented yet");
-                    None
-                }
                 Received::DecryptionError(service_id) => {
                     error!(?service_id, "Received decryption error");
                     None

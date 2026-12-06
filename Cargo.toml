@@ -136,7 +136,9 @@ required-features = ["dev"]
 #   still be closing database connections.
 libsqlite3-sys = { version = "0.36.0", git = "https://github.com/boxdot/rusqlite", rev = 'a2f393913d9994645c94810498bef07b2183b3dc' }
 
-# Same presage as sig, with its local fixes (decryption-error handling,
-# storage service, media root backup key when linking).
+# Same presage fork as sig (upstream plus its local fixes: decryption-error
+# handling, storage service, media root backup key when linking). Keep the tag
+# the same as sig's vendor/presage submodule.
 [patch."https://github.com/whisperfish/presage"]
-presage = { path = "../sig/vendor/presage" }
+presage = { git = "https://github.com/mmmeon/presage", tag = "sig/2026-12-06" }
+presage-store-sqlite = { git = "https://github.com/mmmeon/presage", tag = "sig/2026-12-06" }
